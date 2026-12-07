@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital Detective - The Shadow Network</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav id="nav" class="hidden">
+  <button data-go="dash">🏠 Dashboard</button><button data-go="missions">🗂️ Missions</button>
+  <button data-go="profile">🏅 Profile</button><button data-go="guide">📖 Guide</button><button data-go="settings">⚙️ Settings</button>
+</nav>
+<div id="toast"></div>
+<main>
+<!-- 1. Loading + Intro -->
+<section id="loading" class="screen active"><div class="logo">🕵️</div><h1>DIGITAL DETECTIVE</h1>
+  <div class="load"><i id="loadBar"></i></div><p id="loadTxt">Booting forensic systems...</p></section>
+<section id="intro" class="screen">
+  <div class="logo">🕵️</div><h1>DIGITAL DETECTIVE</h1><h2 class="glow">The Shadow Network</h2>
+  <p id="introType" class="typed"></p>
+  <input id="nameIn" maxlength="14" placeholder="Enter your detective name">
+  <div class="row"><button class="btn" id="startBtn">🔍 Start Investigation</button>
+  <button class="btn ghost" data-go="guide">📖 How to Play</button></div>
+  <div class="row"><button class="btn ghost small" id="qSfx"></button><button class="btn ghost small" id="qMusic"></button></div>
+</section>
+<!-- 2. Dashboard -->
+<section id="dash" class="screen"><h2>Detective Dashboard</h2><div id="dashBody"></div></section>
+<!-- 3. Missions -->
+<section id="missions" class="screen"><h2>Mission Select</h2><div id="missionList" class="grid"></div></section>
+<!-- 4. Gameplay -->
+<section id="game" class="screen">
+  <div class="hud glass">
+    <b id="gTitle"></b><span>⏱️ <b id="gTime"></b>s</span><span>🪙 <b id="gCoins"></b></span>
+    <div class="ebar"><i id="gEnergy"></i></div>
+    <button class="btn small" id="pauseBtn">⏸ Pause</button>
+    <button class="btn small ghost" id="scanBtn">🔍 Scan</button>
+    <button class="btn small ghost" id="hintBtn">💡 Hint (10🪙)</button>
+  </div>
+  <div class="cols">
+    <div class="glass"><p id="story" class="typed"></p><div id="stepBox"></div></div>
+    <div><div class="glass"><h3>🗂️ Evidence (tap to flip)</h3><div id="evBox" class="grid"></div></div>
+    <div class="glass"><h3>📓 Detective Journal</h3><ul id="journal"></ul></div></div>
+  </div>
+</section>
+<!-- 5. Result -->
+<section id="result" class="screen"><div id="resBody"></div></section>
+<!-- 6. Profile -->
+<section id="profile" class="screen"><h2>Detective Profile</h2><div id="profBody"></div></section>
+<!-- 7. Guide -->
+<section id="guide" class="screen"><h2>How to Play</h2>
+  <div class="glass guide">
+    <p><b>🎯 Goal:</b> Solve 5 cyber cases and expose the Shadow Network. Each case unlocks only after you complete the previous one.</p>
+    <p><b>🗂️ Evidence:</b> Tap evidence cards to flip them. Every flipped card is saved in your Detective Journal.</p>
+    <p><b>🔍 Scan:</b> The magnifier reveals one hidden clue per case.</p>
+    <p><b>🧩 Puzzles:</b> Pick one answer, select all correct items, or type a decoded answer.</p>
+    <p><b>⚡ Energy:</b> Starts at 100. Every wrong answer drains energy (harder cases drain more). At 0 the mission fails. Energy refills slowly over time, +15 after a solved case, or +30 with the Recharge button (20 coins).</p>
+    <p><b>🪙 Coins and 💡 Hints:</b> A hint costs 10 coins and never gives the answer directly. Coins are earned by finishing cases.</p>
+    <p><b>⭐ XP and Ranks:</b> XP raises your rank from Rookie to Master Detective. Perfect investigations give bonus XP.</p>
+    <p><b>📊 Accuracy:</b> Correct answers divided by all attempts. 100% is a Perfect case, 60% or more is Partial (still unlocks the next level), below that is an Incorrect conclusion.</p>
+    <p><b>⏸ Pause:</b> Stops the timer. Leaving a mission abandons it.</p>
+  </div>
+  <button class="btn" data-go="dash">⬅ Back</button>
+</section>
+<!-- 8. Settings -->
+<section id="settings" class="screen"><h2>Settings</h2>
+  <div class="glass col"><button class="btn ghost" id="setSfx"></button><button class="btn ghost" id="setMusic"></button>
+  <button class="btn ghost" id="setAnim"></button><button class="btn danger" id="restartBtn">🗑 Restart Game</button></div>
+  <div class="glass"><h3>Credits</h3><p>Game design and code: you, the Digital Detective. Sounds are generated live with the Web Audio API. Built with HTML, CSS and JavaScript only.</p></div>
+</section>
+</main>
+<div id="modal" class="hidden"><div class="glass box"><div id="mBody"></div><div id="mBtns" class="row"></div></div></div>
+<script src="script.js"></script>
+</body>
+</html>
